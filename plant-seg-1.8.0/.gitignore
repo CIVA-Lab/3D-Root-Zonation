@@ -1,0 +1,12 @@
+__pycache__/
+
+# Conda build
+plantseg.egg-info/
+dist/
+
+# Dev
+settings.json
+
+# Docs
+.cache/
+docs/_build/

@@ -1,0 +1,57 @@
+cnn_postprocessing:
+  factor: &id001
+  - 1
+  - 1
+  - 1
+  order: 2
+  output_type: data_float32
+  save_raw: true
+  state: false
+  tiff: true
+cnn_prediction:
+  device: cuda
+  model_name: generic_confocal_3D_unet
+  model_update: false
+  num_workers: 0
+  patch:
+  - 80
+  - 160
+  - 160
+  patch_halo:
+  - 8
+  - 16
+  - 16
+  state: true
+path: /usr/mvl5/Images2/BIO2/Baskin_root-confocal/umass_data/Epidermal images/15C/Columbia/Round 1/Oct_11_15C_Col_rd1_rt1/pwr 7/h5
+preprocessing:
+  crop_volume: '[10:200, 300:950, :]'
+  factor:
+  - 4.0
+  - 1.3000000325000007
+  - 1.3000000325000007
+  filter:
+    filter_param: 1.0
+    state: false
+    type: gaussian
+  order: '2'
+  save_directory: PreProcessing
+  state: false
+segmentation:
+  beta: 0.6
+  name: GASP
+  post_minsize: 50
+  run_ws: true
+  save_directory: GASP
+  state: true
+  ws_2D: true
+  ws_minsize: 50
+  ws_sigma: 2.0
+  ws_threshold: 0.5
+  ws_w_sigma: 0.0
+  state: false
+segmentation_postprocessing:
+  factor: *id001
+  order: 0
+  save_raw: true
+  state: false
+  tiff: true

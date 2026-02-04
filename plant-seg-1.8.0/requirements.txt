@@ -1,0 +1,18 @@
+# Core libs from your environment.yaml
+pydantic>2
+h5py
+zarr
+requests
+PyYAML
+scikit-image
+tifffile
+bioimageio.core>=0.6.5
+graphviz
+# napari brings a full Qt stack; if you hit Qt issues, use one of:
+#   napari[pyqt5]   or   napari[qt]
+# napari[all]
+
+# --- Install these separately (see commands below) ---
+# torch        (GPU/CPU wheels differ; install with the right index-url)
+# vigra        (Conda strongly recommended; pip often requires compiling C++)
+# python-elf   (pip name is `elf`)

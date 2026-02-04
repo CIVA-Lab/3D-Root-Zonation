@@ -1,0 +1,33 @@
+
+  conda create -n rootZonation -c conda-forge -c pytorch -c nvidia python=3.11 -y
+  conda activate rootZonation
+  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+  cd plant-seg-1.8.0/
+  pip install -r requirements.txt
+  pip install -e .
+  plantseg --help
+  conda install -c conda-forge vigra
+  pip install numba
+  pip install pooch
+  pip install napari[all]
+  pip install nifty
+  pip install elf
+  pip install pyelftools
+  conda install conda-forge::python-elf
+
+  # Run PlantSeg to check if it was setup correctly
+  CUDA_VISIBLE_DEVICES=1 plantseg --config plant-seg-config_meru.yml
+
+##################################################
+  #### COTRACKER and SAM Installation ##########
+##################################################
+
+  cd CoTrackerv3-SAM
+  pip install -e .
+  pip install opencv-python
+
+  pip install imageio==2.35.1
+  pip install imageio-ffmpeg==0.5.1
+
+  pip install segment_anything
+  pip install matplotlib==3.7.5
